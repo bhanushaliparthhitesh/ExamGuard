@@ -6,7 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="#guided-demo">Guided demo</a> ·
+  <a href="#interactive-video">Interactive video</a> ·
+  <a href="#guided-demo">Screenshots</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#evaluation">Evaluation</a> ·
@@ -17,7 +18,15 @@ A lecturer reviewing a database exam finds a question on the Rabin Karp algorith
 
 ExamGuard helps faculty spot cases like this before an exam goes out. It shows the matching course, passage and original PDF page for each supported question. A reviewer can then revise the wording, request a replacement or export the whole review.
 
-![ExamGuard answers a DBMS question with Module 7 and shows the relevant passage from page 36.](docs/screenshots/answer.png)
+## Interactive video
+
+[![Watch the ExamGuard demo. The preview follows a DBMS answer to its source on page 36.](docs/demo/preview.webp)](https://github.com/bhanushaliparthhitesh/ExamGuard/raw/refs/heads/main/docs/demo/ExamGuard.mp4)
+
+**[Watch or download the MP4](https://github.com/bhanushaliparthhitesh/ExamGuard/raw/refs/heads/main/docs/demo/ExamGuard.mp4)** · 53 seconds · On-screen captions · Model wait times shortened
+
+**Try the interactive version.** [Download the project ZIP](https://github.com/bhanushaliparthhitesh/ExamGuard/archive/refs/heads/main.zip), extract it and open `docs/demo/index.html` in a browser. If you already cloned the repository, open that file directly. The player runs offline without Python or Ollama.
+
+Jump to any of six chapters or leave **Pause for decisions** on to try two faculty review decisions. You can check your reasoning against the cited passage and download the sample CSV.
 
 ## Guided demo
 
@@ -25,7 +34,9 @@ Follow along with the [quick start](#quick-start) or inspect the screenshots bel
 
 ### 1. Verify an answer against the PDF
 
-In **Ask syllabus**, leave **All courses** selected and ask *Which module covers ACID properties in DBMS?* The answer above points to **Module 7, Transactions Management and Concurrency**. Select **Page 36** to check the original table. The left column gives the module number and the right column gives the hours.
+![ExamGuard answers a DBMS question with Module 7 and shows the relevant passage from page 36.](docs/screenshots/answer.png)
+
+In **Ask syllabus**, leave **All courses** selected and ask *Which module covers ACID properties in DBMS?* The answer points to **Module 7, Transactions Management and Concurrency**. Select **Page 36** to check the original table. The left column gives the module number and the right column gives the hours.
 
 ![Page 36 in the built-in viewer shows ACID properties in the row for Module 7.](docs/screenshots/source.png)
 
