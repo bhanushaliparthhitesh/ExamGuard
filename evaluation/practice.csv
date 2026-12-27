@@ -1,0 +1,26 @@
+category,question,expected,pages
+easy,Which module covers ACID properties in DBMS?,Module 7,36
+easy,Which graph traversals are named in Data Structures?,DFS and BFS,13
+easy,What is the subject code of Database Management System?,CEC404,35
+easy,Which normal forms are listed in DBMS?,1NF 2NF 3NF BCNF 4NF,36
+easy,How many credits does CEC404 have?,5,35
+easy,Where is the Rabin Karp algorithm listed?,String matching algorithms in Analysis of Algorithm,28
+easy,Which subject code is assigned to Discrete Structures?,CSC305,18
+easy,Which course mentions Bezier curves?,Computer Graphics,42
+easy,Which topic includes the 15 puzzle problem?,Branch and bound,28
+easy,What is the traversal module number in Data Structures for graphs?,6,13
+hard,Which three concurrency control protocols are listed for DBMS?,Lock-based timestamp-based validation-based,36
+hard,Which DBMS module lists shadow paging and log based recovery?,Module 7,36
+hard,What are the two normal forms listed for context free languages?,CNF and GNF,39
+hard,Which sorting methods in Data Structures start with the letter S or R?,Shell Sort and Radix Sort,13
+hard,Which two polygon clipping algorithms are covered by Computer Graphics?,Sutherland Hodgeman and Weiler Atherton,42
+hard,What does the DBMS theory exam require for number of questions attempted and marks per question?,4 attempted and 20 marks per question,36
+hard,Which backtracking problems appear alongside graph coloring in CSC402?,N-queen and sum of subsets,28
+hard,Which two fill algorithms in Computer Graphics use boundary or flood techniques?,Boundary fill and flood fill,42
+hard,Which two shortest path variants appear under dynamic programming in CSC402?,All pair and single source,28
+hard,Which two techniques in CSC402 list the travelling salesman problem?,Dynamic programming and branch and bound,28
+absent,What is the fee for the Kubernetes workshop?,UNVERIFIED,
+absent,When is the December 2026 DBMS exam scheduled?,UNVERIFIED,
+absent,Which MongoDB sharding keys are required?,UNVERIFIED,
+absent,What is the placement salary for graduates?,UNVERIFIED,
+absent,What is the Wi-Fi password for the campus?,UNVERIFIED,

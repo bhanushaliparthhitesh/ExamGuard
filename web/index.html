@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ExamGuard · Curriculum review</title>
+    <link rel="stylesheet" href="/web/style.css" />
+    <script defer src="/web/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <svg width="33" height="36" viewBox="0 0 36 38" aria-hidden="true">
+            <path fill="#075747" d="M2 3 18 0l16 3v15q0 12-16 20Q2 30 2 18Z" />
+            <path
+              fill="none"
+              stroke="#c5f6a9"
+              stroke-width="3"
+              d="m9 18 6 6 12-14"
+            /></svg
+          >ExamGuard
+        </div>
+        <nav>
+          <button id="ask" class="active">Ask syllabus</button
+          ><button id="audit">Audit paper</button>
+        </nav>
+        <button id="health" title="Check local models">
+          <i></i><span>Checking models</span>
+        </button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside>
+        <div class="row">
+          <h2>Source document</h2>
+          <button id="open" class="link">Open PDF</button>
+        </div>
+        <input type="file" accept=".pdf" id="file" hidden />
+        <section class="source">
+          <div class="cover">
+            <svg width="100%" viewBox="0 0 260 122" aria-hidden="true">
+              <defs>
+                <pattern
+                  id="grid"
+                  width="13"
+                  height="13"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M0 0H13V13"
+                    stroke="#acf1d4"
+                    stroke-width=".7"
+                    fill="none"
+                    opacity=".21"
+                  />
+                </pattern>
+              </defs>
+              <rect width="260" height="122" fill="url(#grid)" />
+              <g transform="translate(129 60) rotate(-10)">
+                <path d="M-45-32h90v79H-45z" fill="#032f28" />
+                <path d="M-48-39h96v78H-48z" fill="#9ecdb2" />
+                <path
+                  d="M-50-43q25-5 50 4 25-9 50-4v77q-25-5-50 4-25-9-50-4z"
+                  fill="#f6f8e8"
+                />
+                <path d="M0-39q25-9 50-4v77q-25-5-50 4z" fill="#d6eacc" />
+                <path
+                  d="M-41-29h22m-22 9h32m-32 7h32m-32 7h26m-26 13h32m-32 7h30m-30 7h19m21-60v77M9-25h32M9-18h32M9-11h22M9 0h30M9 7h21"
+                  stroke="#648d79"
+                  stroke-width="1.6"
+                />
+                <path d="M29-45h11v26l-5.5-5-5.5 5z" fill="#fcad5e" />
+              </g>
+              <g transform="translate(172 83)">
+                <circle
+                  r="18"
+                  fill="#bded8d"
+                  stroke="#12493f"
+                  stroke-width="3"
+                />
+                <path
+                  d="m-8 0 6 6 10-12"
+                  fill="none"
+                  stroke="#114235"
+                  stroke-width="3"
+                />
+              </g>
+            </svg>
+          </div>
+          <div class="sourceInfo">
+            <b id="name">Choose a document</b
+            ><small id="meta">Text PDF · up to 20 MB</small>
+            <button class="link" id="view">View pages ↗︎</button>
+          </div>
+        </section>
+        <button class="link" id="reset" hidden>Use Mumbai sample</button>
+        <label for="course" id="scopeLabel">Course</label
+        ><select id="course">
+          <option value="">All courses</option>
+        </select>
+        <label for="method">Retrieval</label
+        ><select id="method">
+          <option value="hybrid">Hybrid · MiniLM + BM25</option>
+          <option value="bm25">Keyword · BM25</option>
+        </select>
+        <label class="check"
+          ><input id="ai" type="checkbox" checked /> Use Qwen 2.5 · 1.5B</label
+        >
+        <p class="privacy">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <rect x="4" y="8" width="12" height="10" rx="2" />
+            <path d="M6.5 8V5a3.5 3.5 0 0 1 7 0v3M10 12v3" /></svg
+          >Processed on this device
+        </p>
+        <small id="modelnote"></small>
+      </aside>
+      <main>
+        <p class="eyebrow" id="kicker">SYLLABUS ASSISTANT</p>
+        <h1 id="title">Ask your syllabus</h1>
+        <p id="subtitle">
+          Check a topic, course requirement or assessment rule against the
+          source.
+        </p>
+        <form id="editor">
+          <textarea
+            id="input"
+            aria-label="Question"
+            maxlength="900"
+            placeholder="Which module covers ACID properties in DBMS?"
+            required
+          ></textarea>
+          <div class="tools">
+            <small id="hint">Ctrl + Enter to ask</small
+            ><button type="submit" id="run">Ask question <span>↑</span></button>
+          </div>
+        </form>
+        <p id="notice" role="status" hidden></p>
+        <div id="starter">
+          <div class="row">
+            <h2 id="startTitle">Try a question</h2>
+            <button class="link" id="example" hidden>Load sample paper</button>
+          </div>
+          <div id="suggestions"></div>
+        </div>
+        <div id="out" aria-live="polite"></div>
+      </main>
+    </div>
+    <dialog id="reader">
+      <div class="row">
+        <button id="prev" aria-label="Previous page">←</button
+        ><span
+          >Page
+          <input type="number" id="num" min="1" aria-label="Page number" />
+          <span id="total"></span></span
+        ><button id="next" aria-label="Next page">→</button
+        ><button id="close">Close ×</button>
+      </div>
+      <img id="paper" alt="Original PDF page" />
+    </dialog>
+  </body>
+</html>
